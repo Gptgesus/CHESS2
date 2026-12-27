@@ -14,12 +14,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o chess-layer-v91.zip
+      - run: unzip -o chess-layer-v10-skills.zip
       - run: test ! -f config.js || cp config.js app/src/main/assets/config.js
       - run: (which ffmpeg || (outputs apt-get update && sudo apt-get install -y ffmpeg)) && pip install edge-tts && python make_voices.py
         continue-on-error: true
         timeout-minutes: 15
       - run: gradle assembleDebug || gradle assembleDebug -PnoGoogle
-      - run: cp app/build/outputs/apk/debug/app-debug.apk chess-layer-v91.apk && gh release create v${{ github.run_number }} chess-layer-v91.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk chess-layer-v10-skills.apk && gh release create v${{ github.run_number }} chess-layer-v10-skills.apk
         env:
           GH_TOKEN: ${{ github.token }}
